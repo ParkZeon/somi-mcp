@@ -48,7 +48,7 @@ Measured on 2026-12-21: the finance file was 95.7 KB (8 months, 201 expense rows
 | Tool | What it does |
 |---|---|
 | `get_daily_note(date?)` | Reads `knowledge/admin/daily-notes/YYYY/MM-Month/YYYY-MM-DD.md` (defaults to today) |
-| `budget_month_summary(month?)` | Month totals from the budget dashboard: income, expenses, paid fixed costs, debt, net, spend by wallet, daily-cap check, 5 largest expenses |
+| `budget_month_summary(month?)` | Month totals from the budget dashboard: income, expenses, paid fixed costs, paid debt, net, spend by wallet, daily-cap check, 5 largest expenses |
 | `list_wishlist(status?)` | Wishlist items by priority, with budget, reasons, concerns and a 30-day review flag (`active` by default) |
 | `dev_skills_status()` | Current roadmap chapter, overdue and next milestones, days to deadline, target-job readiness and gaps |
 | `job_applications(status?)` | This year's job applications, newest first, with commute details and a count per status |

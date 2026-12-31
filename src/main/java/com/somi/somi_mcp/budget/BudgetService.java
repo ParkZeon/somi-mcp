@@ -63,8 +63,8 @@ public class BudgetService {
         BigDecimal incomeThb = sum(income.stream().filter(e -> !isUsd(e)).toList());
         BigDecimal incomeUsd = sum(income.stream().filter(BudgetService::isUsd).toList());
         BigDecimal expensesThb = sum(expenses);
-        BigDecimal fixedPaid = sum(orEmpty(m.fixed()).stream().filter(e -> Boolean.TRUE.equals(e.done())).toList());
-        BigDecimal debt = sum(orEmpty(m.debt()));
+        BigDecimal fixedPaid = sum(paid(orEmpty(m.fixed())));
+        BigDecimal debt = sum(paid(orEmpty(m.debt())));
         BigDecimal totalOut = expensesThb.add(fixedPaid).add(debt);
 
         Map<String, BigDecimal> byWallet = new LinkedHashMap<>();
@@ -131,6 +131,11 @@ public class BudgetService {
 
     private static boolean isUsd(Entry e) {
         return "USD".equalsIgnoreCase(e.currency());
+    }
+
+    // Fixed and debt rows are planned payments until ticked done.
+    private static List<Entry> paid(List<Entry> entries) {
+        return entries.stream().filter(e -> Boolean.TRUE.equals(e.done())).toList();
     }
 
     private static BigDecimal sum(List<Entry> entries) {

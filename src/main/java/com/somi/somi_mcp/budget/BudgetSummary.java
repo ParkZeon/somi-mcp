@@ -9,7 +9,7 @@ import com.somi.somi_mcp.data.Freshness;
 /**
  * What budget_month_summary returns (serialized to JSON for Claude). Amounts are THB unless named Usd.
  * freshness says how old the newest expense is; when it is stale, todaySpent is null (unknown, not zero).
- * Totals follow the dashboard's monthTotals(): fixed costs count only when ticked done, debt counts in full.
+ * Totals follow the dashboard's monthTotals(): fixed costs and debt count only when ticked done.
  */
 public record BudgetSummary(
         String month,
