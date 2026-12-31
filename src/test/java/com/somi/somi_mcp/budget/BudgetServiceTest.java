@@ -35,14 +35,15 @@ class BudgetServiceTest {
     }
 
     @Test
-    void sumsExpensesFixedAndDebtIntoNet() throws Exception {
+    void sumsExpensesAndPaidFixedAndDebtIntoNet() throws Exception {
         var service = serviceWith("""
                 {"app":"somi-monthly-overview","months":[{
                   "label":"2026-11",
                   "income":[{"name":"Salary","amount":"1000","currency":"THB"}],
                   "expenses":[{"name":"Food","amount":"100"},{"name":"Book","amount":"50"}],
                   "fixed":[{"name":"YouTube","amount":"79","done":true},{"name":"Claude","amount":"699","done":false}],
-                  "debt":[{"name":"PayLater","amount":"200"}]
+                  "debt":[{"name":"PayLater","amount":"200","done":true},{"name":"Loan","amount":"500","done":false},
+                          {"name":"Card","amount":"900"}]
                 }]}
                 """);
         var s = service.summarize("2026-11");
